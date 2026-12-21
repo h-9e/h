@@ -28,24 +28,47 @@
             font-family: 'Segoe UI', system-ui, sans-serif;
         }
 
+        html,
+        body {
+            height: 100%;
+        }
+
         body {
             background-color: #f1f5f9;
             color: var(--dark-color);
             line-height: 1.6;
             padding: 10px;
+            height: 100vh;
+            height: 100dvh;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
+        /* 满屏看板：整页自适应一屏，列表内部滚动 */
         .container {
-            max-width: 1200px;
+            width: 100%;
+            max-width: none;
             margin: 0 auto;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container > header,
+        .container > .date-range-container,
+        .container > .stats-container,
+        .container > footer {
+            flex: 0 0 auto;
         }
 
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 25px 30px;
+            padding: 14px 22px;
             margin-bottom: 10px;
             border-radius: var(--border-radius);
             
@@ -75,17 +98,22 @@
         }
 
         .logo i {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: var(--accent-color);
         }
 
         .logo h1 {
-            font-size: 2rem;
+            font-size: 1.7rem;
             font-weight: 700;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: white;
+            letter-spacing: .04em;
+            color: #fff;
+        }
+
+        .logo h3 {
+            font-size: .85rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, .82);
+            letter-spacing: .02em;
         }
 
         .header-info {
@@ -179,15 +207,34 @@
 
         .date-range-form {
             display: flex;
-            gap: 15px;
-            align-items: flex-end;
+            gap: 10px;
+            align-items: center;
             flex-wrap: wrap;
+        }
+
+        .date-range-dates {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .date-range-group {
             display: flex;
             flex-direction: column;
             gap: 5px;
+            min-width: 0;
+        }
+
+        .date-range-group input[type="date"] {
+            padding: 9px 12px;
+            font-size: .92rem;
+        }
+
+        .date-range-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--gray-color);
         }
 
         .date-range-label {
@@ -203,24 +250,64 @@
 
         .content {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
             gap: 10px;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            min-width: 0;
         }
 
         @media (max-width: 992px) {
             .content {
                 grid-template-columns: 1fr;
             }
+
+            /* 小屏改为整页滚动，避免内容被压扁 */
+            body {
+                height: auto;
+                min-height: 100dvh;
+                overflow: auto;
+            }
+
+            .container {
+                height: auto;
+            }
+
+            .chart-container,
+            .chart-container.collapsed {
+                flex: 0 0 auto;
+                min-height: 300px;
+            }
+
+            .chart-container.collapsed {
+                min-height: 0;
+            }
+
+            .transactions-container {
+                min-height: 480px;
+            }
+
+            .transactions-list {
+                max-height: 60vh;
+            }
         }
 
         .section-title {
-            font-size: 1.5rem;
+            font-size: 1.15rem;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             color: var(--dark-color);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .form-container {
@@ -329,8 +416,11 @@
         }
 
         .transactions-container {
-            min-height: 600px;
-			background: white;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: white;
             border-radius: var(--border-radius);
             padding: 20px;
             box-shadow: var(--shadow);
@@ -415,8 +505,20 @@
         }
 
         .transactions-list {
-            max-height: 500px;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-right: 4px;
+        }
+
+        .transactions-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .transactions-list::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, .45);
+            border-radius: 8px;
         }
 
         .transaction-item {
@@ -498,6 +600,11 @@
             color: var(--gray-color);
         }
 
+        .category-salary {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: var(--success-color);
+        }
+
         .transaction-actions {
             display: flex;
             gap: 10px;
@@ -519,19 +626,31 @@
         .chart-container {
             background: white;
             border-radius: var(--border-radius);
-            padding: 30px;
+            padding: 18px 20px;
             box-shadow: var(--shadow);
-            margin-bottom: 20px;
             transition: var(--transition);
+            flex: 1 1 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-container.collapsed {
+            flex: 0 0 auto;
         }
 
         .chart-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             cursor: pointer;
             user-select: none;
+        }
+
+        .chart-title .section-title {
+            margin-bottom: 0;
+            font-size: 1.1rem;
         }
 
         .chart-title.clickable {
@@ -556,8 +675,19 @@
         }
 
         .chart-wrapper {
-            transition: all 0.3s ease;
+            transition: all .3s ease;
             overflow: hidden;
+            flex: 1 1 auto;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chart-wrapper canvas {
+            max-width: 100%;
+            max-height: 100%;
         }
 
         .chart-container.collapsed .chart-wrapper {
@@ -574,9 +704,10 @@
 
         .chart-legend {
             display: flex;
-            gap: 15px;
+            gap: 10px 15px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            margin-top: 10px;
+            font-size: 0.88rem;
         }
 
         .legend-item {
@@ -624,11 +755,11 @@
 
         footer {
             text-align: center;
-            margin-top: 50px;
-            padding-top: 20px;
+            margin-top: 6px;
+            padding-top: 8px;
             border-top: 1px solid #e2e8f0;
             color: var(--gray-color);
-            font-size: 0.9rem;
+            font-size: 0.78rem;
         }
 
         /* 响应式调整 */
@@ -655,12 +786,32 @@
             
             .date-range-form {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: stretch;
             }
-            
+
+            .date-range-dates {
+                width: 100%;
+            }
+
+            .date-range-dates .date-range-group {
+                flex: 1 1 0;
+            }
+
+            .date-range-group input[type="date"] {
+                width: 100%;
+            }
+
+            .date-range-buttons {
+                flex-wrap: wrap;
+            }
+
             .date-range-actions {
                 margin-left: 0;
                 width: 100%;
+            }
+
+            .date-range-actions .btn {
+                flex: 1 1 0;
             }
             
             .filters {
@@ -722,6 +873,8 @@
             border-radius: var(--border-radius);
             width: 90%;
             max-width: 500px;
+            max-height: 88vh;
+            overflow-y: auto;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
             position: relative;
         }
@@ -1016,12 +1169,14 @@
 
         <div class="date-range-container">
             <div class="date-range-form">
-				<div class="date-range-group">
-                    <input type="date" id="start-date" name="start-date">
-                </div>
-				<div class="date-range-title">~</div>
-                <div class="date-range-group">
-                    <input type="date" id="end-date" name="end-date">
+                <div class="date-range-dates">
+                    <div class="date-range-group">
+                        <input type="date" id="start-date" name="start-date">
+                    </div>
+                    <div class="date-range-title">~</div>
+                    <div class="date-range-group">
+                        <input type="date" id="end-date" name="end-date">
+                    </div>
                 </div>
                 <div class="date-range-buttons">
                     <button class="quick-date-btn" data-range="all">全部</button>
@@ -1060,7 +1215,7 @@
             </div>
             <div class="stat-card expense">
                 <div class="stat-icon">
-                    <i class="fas fa-arrow-up"></i>
+                    <i class="fas fa-arrow-down"></i>
                 </div>
                 <div class="stat-info">
                     <h3>总支出</h3>
@@ -1081,8 +1236,8 @@
         <div class="content">
             <div class="left-column">
 
-                <div class="chart-container collapsed" id="income-chart-container">
-                    <div class="chart-title clickable collapsed" id="income-chart-toggle">
+                <div class="chart-container" id="income-chart-container">
+                    <div class="chart-title clickable" id="income-chart-toggle">
                         <h2 class="section-title">
                             <i class="fas fa-chart-pie"></i> 收入分类统计
                             <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
@@ -1318,7 +1473,9 @@
         const now = new Date();
         const currentDateElement = document.getElementById('current-date');
         if (currentDateElement) {
-            currentDateElement.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            currentDateElement.textContent =
+                `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weekdays[now.getDay()]}`;
         }
         
         // 设置当前年份
@@ -1373,6 +1530,8 @@
         
         // 当前日期区间筛选状态
         let currentDateRange = null;
+        // 页面初始化时静默应用区间，不弹提示
+        let quietRangeToast = false;
         
         // 当前搜索状态
         let currentSearchTerm = '';
@@ -1961,8 +2120,8 @@
                     } catch (error) {
                         console.error('删除交易记录失败:', error);
                         showNotification('删除交易记录失败，请重试', 'error');
-                        
-                        // 恢复按钮状态
+                    } finally {
+                        // 无论成功失败都恢复按钮，避免下次打开确认框时按钮仍是“删除中”且不可点
                         deleteBtn.innerHTML = originalBtnText;
                         deleteBtn.disabled = false;
                     }
@@ -1985,8 +2144,10 @@
                     await updateExpenseChart();
                 }
                 
-                // 应用默认日期区间（本月）
-                applyDateRange();
+                // 应用默认日期区间（本月），初始化时不弹提示
+                quietRangeToast = true;
+                await applyDateRange();
+                quietRangeToast = false;
                 
                 // 添加一些示例数据（如果数据库为空）
                 const transactions = await getAllTransactions();
@@ -2317,7 +2478,9 @@
 			// 新增：更新图表
 			await updateCharts();
 			
-			showNotification(`已应用日期区间: ${dateRangeTitle}`, 'success');
+			if (!quietRangeToast) {
+				showNotification(`已应用日期区间: ${dateRangeTitle}`, 'success');
+			}
 		}
 
         // 重置日期区间
@@ -2394,10 +2557,11 @@
                 let totalExpense = 0;
                 
                 transactions.forEach(transaction => {
+                    const amount = Number(transaction.amount) || 0;
                     if (transaction.type === 'income') {
-                        totalIncome += transaction.amount;
+                        totalIncome += amount;
                     } else {
-                        totalExpense += transaction.amount;
+                        totalExpense += amount;
                     }
                 });
                 
@@ -2539,7 +2703,7 @@
                             <span class="transaction-category ${categoryClass}">${formattedDate} ${dayOfWeek} • ${highlightedCategory}</span>
                         </div>
                         <div class="transaction-actions">
-                            <span class="transaction-amount ${amountClass}">${amountPrefix}¥${transaction.amount.toFixed(2)}</span>
+                            <span class="transaction-amount ${amountClass}">${amountPrefix}¥${(Number(transaction.amount) || 0).toFixed(2)}</span>
                             <button class="edit-btn" data-id="${transaction.id}" title="编辑记录">
                                 <i class="fas fa-edit"></i>
                             </button>
@@ -2575,7 +2739,7 @@
 						const transaction = await getTransactionById(id);
 						if (transaction) {
 							const categoryText = getCategoryText(transaction.category);
-							const amount = transaction.amount.toFixed(2);
+							const amount = (Number(transaction.amount) || 0).toFixed(2);
 							const date = new Date(transaction.date);
 							const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 							
@@ -2644,12 +2808,13 @@
 				let totalExpense = 0;
 				
 				transactions.forEach(transaction => {
+					const amount = Number(transaction.amount) || 0;
 					if (transaction.type === 'income') {
 						totalIncome_i += 1;
-						totalIncome += transaction.amount;
+						totalIncome += amount;
 					} else {
 						totalExpense_i += 1;
-						totalExpense += transaction.amount;
+						totalExpense += amount;
 					}
 				});
 				
@@ -2723,9 +2888,9 @@
                 
                 expenseTransactions.forEach(transaction => {
                     if (categories.hasOwnProperty(transaction.category)) {
-                        categories[transaction.category] += transaction.amount;
+                        categories[transaction.category] += Number(transaction.amount) || 0;
                     } else {
-                        categories.other += transaction.amount;
+                        categories.other += Number(transaction.amount) || 0;
                     }
                 });
                 
@@ -2790,7 +2955,7 @@
                     },
                     options: {
                         responsive: true,
-                        maintainAspectRatio: true,
+                        maintainAspectRatio: false,
                         plugins: {
                             legend: {
                                 display: false
@@ -2866,9 +3031,9 @@
                 
                 incomeTransactions.forEach(transaction => {
                     if (categories.hasOwnProperty(transaction.category)) {
-                        categories[transaction.category] += transaction.amount;
+                        categories[transaction.category] += Number(transaction.amount) || 0;
                     } else {
-                        categories.other += transaction.amount;
+                        categories.other += Number(transaction.amount) || 0;
                     }
                 });
                 
@@ -2934,7 +3099,7 @@
                     },
                     options: {
                         responsive: true,
-                        maintainAspectRatio: true,
+                        maintainAspectRatio: false,
                         plugins: {
                             legend: {
                                 display: false
@@ -2992,49 +3157,40 @@
             return categoryMap[category] || category;
         }
 
-        // 显示通知
+        // 显示通知（统一容器 + 宽度自适应，避免长文案被屏幕右边缘裁掉）
         function showNotification(message, type = 'info') {
-            // 创建通知元素
+            let wrap = document.getElementById('notify-wrap');
+            if (!wrap) {
+                wrap = document.createElement('div');
+                wrap.id = 'notify-wrap';
+                wrap.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;max-width:calc(100vw - 32px)';
+                document.body.appendChild(wrap);
+            }
+
             const notification = document.createElement('div');
             notification.className = `notification ${type}`;
             notification.textContent = message;
-            
-            // 样式
-            notification.style.position = 'fixed';
-            notification.style.top = '20px';
-            notification.style.right = '20px';
-            notification.style.padding = '15px 20px';
-            notification.style.borderRadius = '8px';
-            notification.style.color = 'white';
-            notification.style.fontWeight = '500';
-            notification.style.zIndex = '1000';
-            notification.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
-            notification.style.transform = 'translateX(100%)';
-            notification.style.transition = 'transform 0.3s ease';
-            
-            // 根据类型设置背景颜色
+            notification.style.cssText = 'padding:12px 18px;border-radius:10px;color:#fff;font-weight:500;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:100%;word-break:break-word;opacity:0;transform:translateY(-8px);transition:opacity .25s ease, transform .25s ease;background:#3b82f6';
+
             if (type === 'success') {
-                notification.style.backgroundColor = '#10b981';
+                notification.style.background = '#10b981';
             } else if (type === 'error') {
-                notification.style.backgroundColor = '#ef4444';
-            } else {
-                notification.style.backgroundColor = '#3b82f6';
+                notification.style.background = '#ef4444';
             }
-            
-            // 添加到页面
-            document.body.appendChild(notification);
-            
-            // 显示通知
+
+            wrap.appendChild(notification);
+
             setTimeout(() => {
-                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateY(0)';
             }, 10);
-            
-            // 3秒后移除通知
+
             setTimeout(() => {
-                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(-8px)';
                 setTimeout(() => {
-                    document.body.removeChild(notification);
-                }, 300);
+                    if (notification.parentNode) notification.parentNode.removeChild(notification);
+                }, 280);
             }, 3000);
         }
 

@@ -1,34 +1,105 @@
 <!DOCTYPE html>
-<html>
-	  <meta charset="UTF-8">
-	<hcad>
-		<title>yi快乐音樂</title>
-	</hcad>
+<html lang="zh-CN">
 
-</div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0f1a">
+    <title>yi 快乐音樂</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/title.ico">
+    <link rel="apple-touch-icon" href="./assets/img/title.ico">
+    <link rel="stylesheet" href="./assets/css/yi.css?v=20261221c">
+    <style>
+        .music-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: min(520px, 100%);
+            padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 40px);
+            text-align: center;
+            text-decoration: none;
+            color: var(--yi-text);
+            background: rgba(10, 16, 30, .62);
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 26px;
+            box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .95);
+            backdrop-filter: blur(14px) saturate(120%);
+            -webkit-backdrop-filter: blur(14px) saturate(120%);
+            transition: transform .25s ease, background .25s ease, border-color .25s ease;
+        }
 
-	<style>
-			body {
-				padding: 0;
-				margin: 0;
-			}
-			
-			img {
-				position: absolute;
-				width: 100%;
-				height: 100%;
-			}
-		</style>
-	</head>
- 
+        .music-link:hover {
+            transform: translateY(-4px);
+            background: rgba(18, 28, 48, .72);
+            border-color: rgba(122, 162, 255, .55);
+        }
 
+        .play {
+            width: 74px;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5em;
+            color: #08101f;
+            text-indent: .1em;
+            background: linear-gradient(135deg, #9db6ff, #6f8cff 55%, #48d7c1);
+            box-shadow: 0 16px 34px -16px rgba(122, 162, 255, 1);
+        }
 
+        .music-link .t {
+            font-size: clamp(20px, 2.6vw, 26px);
+            font-weight: 650;
+            letter-spacing: .16em;
+            text-indent: .16em;
+        }
 
-                  
-	<body>
-	
-		<a href = "http://nineteen.ysepan.com/" ><img src= "https://img0.baidu.com/it/u=4264256998,304994440&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=1069" >
-	
-      </a>
-         </body>
-</html>	
+        .music-link .d {
+            font-size: .82em;
+            color: var(--yi-muted);
+            letter-spacing: .08em;
+        }
+
+        .back-wrap {
+            position: fixed;
+            left: 50%;
+            bottom: max(18px, env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="yi-page">
+        <div class="yi-bg yi-bg--grad" id="bg"></div>
+
+        <a class="music-link" href="http://nineteen.ysepan.com/" target="_blank" rel="noopener">
+            <span class="play">▶</span>
+            <span class="t">yi 快乐音樂</span>
+            <span class="d">点击进入 ysepan 音乐空间</span>
+        </a>
+    </div>
+
+    <div class="back-wrap">
+        <a class="yi-back" href="guohe.html">← 返回首页</a>
+    </div>
+
+    <script>
+        // 封面图加载成功才替换背景，失败则保留渐变底
+        (function () {
+            var src = 'https://img0.baidu.com/it/u=4264256998,304994440&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=1069';
+            var img = new Image();
+            img.onload = function () {
+                var bg = document.getElementById('bg');
+                bg.classList.remove('yi-bg--grad');
+                bg.style.backgroundImage = 'url("' + src + '")';
+            };
+            img.src = src;
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,132 +1,352 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
-    <!-- Meta, title, CSS, favicons, etc. -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dmego Home">
-    <meta name="keywords" content="Dmego,Homepage">
-    <meta name="author" content="Dmego">
-    <title>guo</title>
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/dmego-home-page@latest/assets/css/onlinewebfonts.css"/>
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/dmego-home-page@latest/assets/css/vno.css">
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/dmego-home-page@latest/assets/css/iconfont.css">
-    <link rel="apple-touch-icon" href="https://unpkg.com/dmego-home-page@latest/apple-touch-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta name="description" content="Yi 知识系统 · 潜意识 思维">
+    <title>Yi 家 · 知识系统</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/title.ico">
+    <link rel="apple-touch-icon" href="./assets/img/title.ico">
+    <link rel="stylesheet" href="./assets/css/yi.css?v=20261221c">
+    <style>
+        /* 首页专属 */
+        .home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
 
+        .home-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: .72em;
+            letter-spacing: .22em;
+            color: var(--yi-muted);
+            text-transform: uppercase;
+        }
 
-<link rel="icon" type="image/x-icon" href="./assets/img/title.ico">
-  <link rel="apple-touch-icon" href="./assets/img/title.ico">
+        .home-top .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--yi-accent-2);
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+            box-shadow: 0 0 0 4px rgba(72, 215, 193, .16);
+        }
+
+        .home-title {
+            margin: clamp(26px, 4vw, 42px) 0 0;
+            font-size: clamp(34px, 6.4vw, 68px);
+            font-weight: 700;
+            letter-spacing: .16em;
+            line-height: 1.15;
+            text-indent: .16em;
+            background: linear-gradient(120deg, #ffffff 10%, #a9c0ff 48%, #48d7c1 96%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #fff;
+        }
+
+        .home-sub {
+            margin: 10px 0 0;
+            font-size: clamp(13px, 1.3vw, 16px);
+            letter-spacing: .5em;
+            text-indent: .5em;
+            color: var(--yi-muted);
+        }
+
+        .home-quote {
+            margin: clamp(14px, 2.4vw, 22px) auto 0;
+            max-width: 34em;
+            min-height: 1.9em;
+            font-size: .92em;
+            line-height: 1.9;
+            color: #cfd9ea;
+            transition: opacity .4s ease;
+        }
+
+        .home-tiles {
+            margin-top: clamp(26px, 4vw, 44px);
+        }
+
+        .t-badge {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.02em;
+            font-weight: 650;
+            color: #dfe8ff;
+            background: linear-gradient(140deg, rgba(122, 162, 255, .34), rgba(72, 215, 193, .22));
+            border: 1px solid rgba(122, 162, 255, .38);
+            margin-bottom: 4px;
+        }
+
+        .home-social {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: clamp(22px, 3.4vw, 34px);
+        }
+
+        .home-social a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            font-size: .82em;
+            color: #cbd7ec;
+            text-decoration: none;
+            border: 1px solid var(--yi-line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .04);
+            transition: all .2s ease;
+        }
+
+        .home-social a:hover {
+            color: #fff;
+            background: rgba(122, 162, 255, .16);
+            border-color: rgba(122, 162, 255, .55);
+            transform: translateY(-1px);
+        }
+
+        .home-social .s-ico {
+            font-size: .8em;
+            opacity: .85;
+        }
+
+        .home-foot {
+            margin-top: clamp(20px, 3vw, 30px);
+            padding-top: 14px;
+            border-top: 1px solid var(--yi-line);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 16px;
+            font-size: .74em;
+            color: var(--yi-muted);
+            letter-spacing: .04em;
+        }
+
+        .home-foot a {
+            color: var(--yi-muted);
+            text-decoration: none;
+        }
+
+        .home-foot a:hover {
+            color: var(--yi-accent-2);
+        }
+
+        @media (max-width: 720px) {
+            .home-title {
+                margin-top: 16px;
+                font-size: clamp(30px, 9vw, 44px);
+            }
+
+            .home-quote {
+                margin-top: 8px;
+                font-size: .86em;
+            }
+
+            .home-tiles {
+                margin-top: 18px;
+            }
+
+            .yi-tile {
+                padding: 14px 10px;
+                gap: 4px;
+            }
+
+            .t-badge {
+                width: 34px;
+                height: 34px;
+                font-size: .92em;
+            }
+
+            .home-social {
+                margin-top: 16px;
+                gap: 8px;
+            }
+
+            .home-social a {
+                padding: 6px 12px;
+                font-size: .76em;
+            }
+
+            .home-foot {
+                margin-top: 14px;
+                padding-top: 10px;
+                gap: 6px 12px;
+                font-size: .7em;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .home-top {
+                font-size: .66em;
+                letter-spacing: .12em;
+            }
+
+            .home-tiles .yi-tiles {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .yi-tile {
+                padding: 16px 10px;
+            }
+        }
+    </style>
 </head>
 
-
 <body>
-<div id="bigBox">
-    <script>
-        var div = document.querySelector('div');
-        var a =location.search.substr(1);
-        var arr = a.split('=');
+    <div class="yi-page">
+        <div class="yi-bg yi-bg--grad" id="bg"></div>
 
-    </script>
-</div>
-
-
-
-<body>
-    <span class="mobile btn-mobile-menu">
-        <i class="social iconfont icon-list btn-mobile-menu__icon"></i>
-        <i class="social iconfont icon-angleup btn-mobile-close__icon hidden"></i>
-    </span>
-    <header id="panel" class="panel-cover">
-        <div class="panel-main">
-            <div class="panel-main__inner panel-inverted">
-                <div class="panel-main__content">
-                    <div class="ih-item circle effect right_to_left">            
-    
-                            
-                    </div>
-      <p id="description" class="panel-cover__description iUp">潜意识 思维
-<br/> <!--网络语录-->
-
-
-
-
-                                    <li class="navigation__item">
-                                        <a href="/" class="https://109guo.github.io/9guo/Yi.html">首页</a>
-                                    </li>
-                                    <li class="navigation__item">
-                                        <a href="he.html" class="blog-button" target="_blank">空间</a>
-                                    </li>
-                                    <li class="navigation__item">
-                                        <a href="琴.html" class="blog-button" target="_blank">琴</a>
-                                    </li>
-                                    <li class="navigation__item">
-                                        <a href="懿.html" class="blog-button" target="_blank">懿</a>
-                                      </li>
-                                    <li class="navigation__item">
-                                        <a href="怡.html" class="blog-button" target="_blank">怡</a>
-                                      </li>
-                                    <li class="navigation__item">
-                                        <a href="yin.html" class="blog-button" target="_blank">音乐</a>
-                                      </li>
-                                    <li class="navigation__item">
-                                        <a href="显.html" class="blog-button" target="_blank">显</a>
-
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                        <div class="iUp">
-                            <nav class="cover-navigation navigation--social">
-                                <ul class="navigation">
-                                    <li class="navigation__item">
-                                        <a href="https://yi109he.github.io/music/" title="github" target="_blank">
-                                            <i class='social iconfont icon-github'></i>
-                                            <span class="label">github</span>
-                                        </a>
-                                    </li>
-                                    <li class="navigation__item">
-                                        <a href="https://yi109he.github.io/book/" title="阅读" target="_blank">
-                                            <i class='social iconfont icon-cnblogs'></i>
-                                            <span class="label">cnblogs</span>
-                                        </a>
-                                    </li>
-
-                                    <li class="navigation__item">
-                                        <a href="https://109guo.github.io/8guo/" title="知识" target="_blank">
-                                            <i class='social iconfont icon-zhihu'></i>
-                                            <span class="label">zhihu</span>
-                                        </a>
-                                    </li>
-                                    <li class="navigation__item">
-                                        <!-- 加密的邮箱地址, 请自行修改, 或者改用下方的明文方式 -->
-                                        <a href="javascript:decryptEmail('ZG1lYWdvQGdtYWlsLmNvbQ==');" title="邮箱">
-                                        <!-- <a href="212545318@qq.com" title="email"> -->
-                                            <i class='social iconfont icon-email'></i>
-                                            <span class="label">email</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-                </div>
+        <main class="yi-card yi-card--wide home">
+            <div class="home-top">
+                <span><i class="dot"></i>Xian He</span>
+                <span id="today">—</span>
             </div>
-            <div class="panel-cover--overlay cover-slate"></div>
-        </div>
-        <!-- <div class="beian iUp">
-            <a class="icp" href="http://www.miitbeian.gov.cn/publish/query/indexFirst.action" target="_blank">XXX</a>
-            <a class="gwab" href="http://www.beian.gov.cn/portal/recordQuery" target="_blank">XXX</a>
-        </div> -->
-        <div class="remark iUp">
-            <p class="power">XIAN HE
-                <a href="https://www.aliyundrive.com/sign/in/" target="_blank">HE</a> yi
-                <a href="https://filehelper.weixin.qq.com/" target="_blank"> 微信 </a>
-            </p>
-        </div>
-    </header>
-    <script type="text/javascript" src="https://unpkg.com/dmego-home-page@latest/assets/js/main.js"></script>
-    <script type="text/javascript" src="./assets/json/images.json?cb=getBingImages"></script>
+
+            <h1 class="home-title">Yi 家</h1>
+            <p class="home-sub">潜意识 思维</p>
+            <p class="home-quote" id="quote">潜意识 思维</p>
+
+            <section class="home-tiles">
+                <div class="yi-tiles">
+                    <a class="yi-tile" href="he.html">
+                        <span class="t-badge">⌂</span>
+                        <span class="t-name">空间</span>
+                        <span class="t-desc">思绪备忘录</span>
+                    </a>
+                    <a class="yi-tile" href="琴.html">
+                        <span class="t-badge">♪</span>
+                        <span class="t-name">琴</span>
+                        <span class="t-desc">费斯汀格法则</span>
+                    </a>
+                    <a class="yi-tile" href="懿.html">
+                        <span class="t-badge">✦</span>
+                        <span class="t-name">懿</span>
+                        <span class="t-desc">修身八则</span>
+                    </a>
+                    <a class="yi-tile" href="怡.html">
+                        <span class="t-badge">☼</span>
+                        <span class="t-name">怡</span>
+                        <span class="t-desc">想象力练习</span>
+                    </a>
+                    <a class="yi-tile" href="显.html">
+                        <span class="t-badge">◈</span>
+                        <span class="t-name">显</span>
+                        <span class="t-desc">思维格局</span>
+                    </a>
+                    <a class="yi-tile" href="yin.html">
+                        <span class="t-badge">♬</span>
+                        <span class="t-name">音乐</span>
+                        <span class="t-desc">yi 快乐音乐</span>
+                    </a>
+                    <a class="yi-tile" href="e/index.html">
+                        <span class="t-badge">¥</span>
+                        <span class="t-name">财务</span>
+                        <span class="t-desc">本地记账看板</span>
+                    </a>
+                    <a class="yi-tile" href="web.html">
+                        <span class="t-badge">⇄</span>
+                        <span class="t-name">互联</span>
+                        <span class="t-desc">设备间传文件</span>
+                    </a>
+                </div>
+            </section>
+
+            <div class="home-social">
+                <a href="https://yi109he.github.io/music/" title="github" target="_blank" rel="noopener">
+                    <span class="s-ico">◈</span>GitHub
+                </a>
+                <a href="https://yi109he.github.io/book/" title="阅读" target="_blank" rel="noopener">
+                    <span class="s-ico">▤</span>阅读
+                </a>
+                <a href="https://109guo.github.io/8guo/" title="知识" target="_blank" rel="noopener">
+                    <span class="s-ico">✦</span>知识
+                </a>
+                <a href="javascript:void(0)" id="mailLink" title="邮箱">
+                    <span class="s-ico">✉</span>邮箱
+                </a>
+            </div>
+
+            <div class="home-foot">
+                <span>XIAN HE · Yi 知识系统</span>
+                <a href="https://www.aliyundrive.com/sign/in/" target="_blank" rel="noopener">阿里云盘</a>
+                <a href="https://filehelper.weixin.qq.com/" target="_blank" rel="noopener">微信文件助手</a>
+                <a href="index.html">退出登录</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bing 每日壁纸（本地 JSONP，取不到时保留渐变底） -->
+    <script>
+        function getBingImages(list) {
+            if (!list || !list.length) return;
+            var url = 'https://www.cn.bing.com' + list[Math.floor(Math.random() * list.length)];
+            var bg = document.getElementById('bg');
+            var img = new Image();
+            img.onload = function () {
+                bg.style.backgroundImage = 'url("' + url + '")';
+            };
+            img.src = url;
+        }
+
+        // 邮箱解密（保持原有加密方式）
+        function decryptEmail(encoded) {
+            try {
+                window.location.href = 'mailto:' + atob(encoded);
+            } catch (e) {
+                console.warn('邮箱地址解析失败', e);
+            }
+        }
+        document.getElementById('mailLink').addEventListener('click', function () {
+            decryptEmail('ZG1lYWdvQGdtYWlsLmNvbQ==');
+        });
+
+        // 日期
+        (function () {
+            var d = new Date();
+            var week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
+            document.getElementById('today').textContent =
+                d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + week;
+        })();
+
+        // 一言（网络不可用时保持默认文案）
+        (function () {
+            var el = document.getElementById('quote');
+            if (!window.fetch) return;
+            var ctrl = window.AbortController ? new AbortController() : null;
+            if (ctrl) setTimeout(function () { ctrl.abort(); }, 4000);
+            fetch('https://v1.hitokoto.cn', ctrl ? { signal: ctrl.signal } : undefined)
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res || !res.hitokoto) return;
+                    el.style.opacity = 0;
+                    setTimeout(function () {
+                        el.textContent = res.hitokoto + (res.from ? '　——「' + res.from + '」' : '');
+                        el.style.opacity = 1;
+                    }, 220);
+                })
+                .catch(function () { /* 静默失败，保留默认文案 */ });
+        })();
+    </script>
+    <script src="./assets/json/images.json?cb=getBingImages"></script>
 </body>
+
 </html>

@@ -1,31 +1,198 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <title>Yi家</title>
- <link rel="icon" type="image/x-icon" href="./guo.ico">
-  <link rel="apple-touch-icon" href="./guo.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0f1a">
+    <title>Yi家 · 知识系统</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/title.ico">
+    <link rel="apple-touch-icon" href="./assets/img/title.ico">
+    <link rel="stylesheet" href="./assets/css/yi.css?v=20261221c">
+    <style>
+        /* 登录页专属 */
+        .login-head {
+            text-align: center;
+            margin-bottom: 26px;
+        }
 
-        <script src="mima.js"></script>
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5em;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: #fff;
+            background: linear-gradient(135deg, #6f8cff, #48d7c1);
+            box-shadow: 0 14px 30px -12px rgba(111, 140, 255, .9);
+        }
+
+        .login-head h1 {
+            margin: 0;
+            font-size: clamp(21px, 2.2vw, 26px);
+            font-weight: 650;
+            letter-spacing: .12em;
+        }
+
+        .login-head p {
+            margin: 8px 0 0;
+            font-size: .84em;
+            color: var(--yi-muted);
+            letter-spacing: .04em;
+        }
+
+        .field {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .field .ico {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #8194b3;
+            pointer-events: none;
+            transition: color .2s ease;
+        }
+
+        .field input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 44px;
+            font-size: .95em;
+            color: #fff;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--yi-line);
+            border-radius: 12px;
+            outline: none;
+            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+
+        .field input::placeholder {
+            color: #7b8aa5;
+            letter-spacing: .04em;
+        }
+
+        .field input:focus {
+            border-color: rgba(122, 162, 255, .85);
+            background: rgba(122, 162, 255, .1);
+            box-shadow: 0 0 0 3px rgba(122, 162, 255, .18);
+        }
+
+        .field input:focus+.ico,
+        .field:focus-within .ico {
+            color: var(--yi-accent);
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 6px;
+            font-size: 1em;
+            font-weight: 650;
+            letter-spacing: .28em;
+            text-indent: .28em;
+            color: #08101f;
+            background: linear-gradient(135deg, #9db6ff, #6f8cff 55%, #48d7c1);
+            border: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: filter .2s ease, transform .15s ease, box-shadow .2s ease;
+            box-shadow: 0 16px 32px -18px rgba(111, 140, 255, 1);
+        }
+
+        .login-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 20px 38px -18px rgba(111, 140, 255, 1);
+        }
+
+        .login-btn:active {
+            transform: scale(.985);
+        }
+
+        .login-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .tip {
+            min-height: 22px;
+            margin: 12px 0 0;
+            font-size: .8em;
+            text-align: center;
+            color: #ff9c9c;
+            letter-spacing: .02em;
+        }
+
+        .login-foot {
+            margin-top: 18px;
+            font-size: .74em;
+            color: var(--yi-muted);
+            text-align: center;
+            letter-spacing: .06em;
+        }
+
+        @media (max-width: 560px) {
+            .yi-page {
+                align-items: center;
+            }
+
+            .yi-card {
+                min-height: 0;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div id="bigBox">
-    <form action="guohe.html">
-    <h1>请授权使用Yi的知识系统</h1>
-    <div class="inputBox">
-        <div class="inputText">
-            <span class="iconfont icon-yonghu"></span>
-          <input type="text"  name="uname" placeholder="Username" id="username"/>  <!-- 注释 Username账号可改汉字 -->
+    <div class="yi-page">
+        <div class="yi-bg" style="background-image:url('i.jpg')"></div>
 
-        </div>
-    <div class="inputText">
-            <span class="iconfont icon-mima"></span>
-            <input type="password" placeholder="Password" id="password"/>   <!-- 注释 Password可改汉字 -->
+        <div class="yi-card yi-card--narrow" style="overflow:visible">
+            <div class="login-head">
+                <div class="login-logo">Yi</div>
+                <h1>Yi 家</h1>
+                <p>请授权使用 Yi 的知识系统</p>
+            </div>
 
+            <form id="loginForm" action="guohe.html" method="get" autocomplete="off" novalidate>
+                <div class="field">
+                    <input type="text" id="username" name="uname" placeholder="账号 Username" autocomplete="username"
+                        required>
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6"></path>
+                    </svg>
+                </div>
+
+                <div class="field">
+                    <input type="password" id="password" name="passwd" placeholder="密码 Password"
+                        autocomplete="current-password" required>
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
+                        <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
+                    </svg>
+                </div>
+
+                <button class="login-btn" id="loginBtn" type="submit">进入</button>
+                <p class="tip" id="loginTip"></p>
+            </form>
+
+            <div class="login-foot">Yi · 潜意识 思维</div>
         </div>
-        <input class="inputButton" type="submit" onclick="mima()" value="登录">
     </div>
-    </form>
-</div>
+
+    <script src="./mima.js?v=20261221c"></script>
 </body>
+
 </html>

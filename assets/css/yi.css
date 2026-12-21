@@ -1,0 +1,368 @@
+/* ============================================================
+   Yi 知识系统 · 共用满屏样式  v20261221
+   所有页面统一：满屏居中卡片 + 背景铺满 + 移动端自适应
+   ============================================================ */
+
+:root {
+    --yi-bg: #0a0f1a;
+    --yi-card: rgba(8, 13, 24, .9);
+    --yi-card-soft: rgba(15, 23, 42, .58);
+    --yi-line: rgba(148, 163, 184, .22);
+    --yi-text: #e9eef8;
+    --yi-muted: #9fb0c9;
+    --yi-accent: #7aa2ff;
+    --yi-accent-2: #48d7c1;
+    --yi-radius: 20px;
+    --yi-gap: clamp(12px, 2.6vw, 32px);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--yi-text);
+    background: var(--yi-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: clamp(15px, .55vw + 13.2px, 18px);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 满屏容器 ---------- */
+.yi-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    padding: var(--yi-gap);
+}
+
+/* 背景层：铺满整个视口，不随内容滚动 */
+.yi-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: #0a0f1a center center / cover no-repeat;
+}
+
+.yi-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(160deg, rgba(6, 10, 18, .94) 0%, rgba(6, 10, 18, .84) 45%, rgba(6, 10, 18, .96) 100%),
+        radial-gradient(120% 90% at 50% -10%, rgba(122, 162, 255, .16), transparent 62%);
+}
+
+/* 无照片时使用的渐变底 */
+.yi-bg--grad {
+    background:
+        radial-gradient(90% 70% at 12% 8%, rgba(88, 128, 255, .28), transparent 60%),
+        radial-gradient(80% 70% at 88% 92%, rgba(72, 215, 193, .20), transparent 62%),
+        linear-gradient(150deg, #0c1220 0%, #0a0f1a 55%, #0b1424 100%);
+}
+
+.yi-bg--grad::after {
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='.035'%3E%3Ccircle cx='40' cy='40' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+/* ---------- 卡片 ---------- */
+.yi-card {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    /* margin:auto 让短内容垂直居中，内容超长时自动从顶部开始，不会被裁掉 */
+    margin: auto;
+    padding: clamp(20px, 3.4vw, 44px);
+    background: var(--yi-card);
+    border: 1px solid var(--yi-line);
+    border-radius: var(--yi-radius);
+    box-shadow: 0 28px 70px -28px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .07);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    animation: yi-in .5s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.yi-card--narrow {
+    max-width: 420px;
+}
+
+.yi-card--wide {
+    max-width: 1080px;
+}
+
+@keyframes yi-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.yi-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.yi-card::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .35);
+    border-radius: 8px;
+}
+
+.yi-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- 头部 ---------- */
+.yi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: clamp(16px, 2.6vw, 28px);
+    border-bottom: 1px solid var(--yi-line);
+}
+
+.yi-title {
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 650;
+    letter-spacing: .04em;
+    line-height: 1.4;
+}
+
+.yi-sub {
+    margin: 4px 0 0;
+    font-size: .82em;
+    color: var(--yi-muted);
+    letter-spacing: .06em;
+}
+
+.yi-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: .82em;
+    color: var(--yi-text);
+    text-decoration: none;
+    border: 1px solid var(--yi-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .04);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    white-space: nowrap;
+}
+
+.yi-back:hover {
+    background: rgba(122, 162, 255, .16);
+    border-color: rgba(122, 162, 255, .5);
+    transform: translateY(-1px);
+}
+
+/* ---------- 正文 ---------- */
+.yi-body {
+    font-size: 1em;
+    line-height: 1.95;
+    color: #dbe4f3;
+}
+
+.yi-body> :first-child {
+    margin-top: 0;
+}
+
+.yi-body> :last-child {
+    margin-bottom: 0;
+}
+
+.yi-body p {
+    margin: 0 0 1.05em;
+}
+
+.yi-body h2 {
+    margin: 1.5em 0 .7em;
+    font-size: 1.18em;
+    font-weight: 650;
+    color: #fff;
+    letter-spacing: .02em;
+}
+
+.yi-body h2:first-child {
+    margin-top: 0;
+}
+
+.yi-body strong {
+    color: #fff;
+    font-weight: 650;
+}
+
+.yi-body ol,
+.yi-body ul {
+    margin: 0 0 1.1em;
+    padding-left: 1.35em;
+}
+
+.yi-body li {
+    margin: .38em 0;
+}
+
+.yi-body li::marker {
+    color: var(--yi-accent);
+}
+
+.yi-lead {
+    color: var(--yi-muted);
+}
+
+/* 条目卡片（守相 / 藏拙 …） */
+.yi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.yi-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid var(--yi-line);
+    border-radius: 14px;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.yi-list li:hover {
+    background: rgba(122, 162, 255, .12);
+    border-color: rgba(122, 162, 255, .42);
+    transform: translateX(2px);
+}
+
+.yi-list b {
+    flex: 0 0 auto;
+    min-width: 3.2em;
+    color: var(--yi-accent-2);
+    font-weight: 650;
+    letter-spacing: .1em;
+}
+
+/* ---------- 首页导航块 ---------- */
+.yi-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.yi-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px 12px;
+    text-decoration: none;
+    color: var(--yi-text);
+    border: 1px solid var(--yi-line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .045);
+    transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.yi-tile:hover {
+    transform: translateY(-3px);
+    background: rgba(122, 162, 255, .16);
+    border-color: rgba(122, 162, 255, .55);
+    box-shadow: 0 14px 30px -18px rgba(122, 162, 255, .9);
+}
+
+.yi-tile .t-ico {
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.yi-tile .t-name {
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+
+.yi-tile .t-desc {
+    font-size: .74em;
+    color: var(--yi-muted);
+    letter-spacing: .04em;
+}
+
+/* ---------- 页脚 ---------- */
+.yi-foot {
+    margin-top: clamp(18px, 3vw, 30px);
+    padding-top: 14px;
+    border-top: 1px solid var(--yi-line);
+    font-size: .76em;
+    color: var(--yi-muted);
+    letter-spacing: .05em;
+    text-align: center;
+}
+
+.yi-foot a {
+    color: var(--yi-muted);
+    text-decoration: none;
+}
+
+.yi-foot a:hover {
+    color: var(--yi-accent);
+}
+
+/* ---------- 其他 ---------- */
+.yi-hr {
+    height: 1px;
+    margin: clamp(18px, 3vw, 28px) 0;
+    background: linear-gradient(90deg, transparent, var(--yi-line), transparent);
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .yi-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .yi-page {
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    .yi-card {
+        max-height: none;
+        min-height: calc(100dvh - 20px);
+        border-radius: 16px;
+        padding: 20px 16px 26px;
+    }
+
+    .yi-head {
+        margin-bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+    }
+}
